@@ -4,7 +4,7 @@ import About from './Components/About'
 import TextForm from './Components/TextForm'
 import Alert from './Components/Alert'
 import React, {useState} from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter , HashRouter, Routes, Route } from 'react-router-dom';
 function App(){
   const [mode, setmode]= useState('light');
   const [alert,setalert]=useState(null);
@@ -43,7 +43,7 @@ function App(){
    }
    return(
   <>
-  <Router>
+  <HashRouter>
    <Navbar title="TextUtils" about="About" mode={mode} togglemode ={togglemode}/>
    <Alert alert={alert}/>
    <div className='container my-3'>
@@ -52,7 +52,7 @@ function App(){
     <Route path="/" element={<TextForm mode={mode} heading = "Try TextUtils -Word Counter,Character Counter,Remove Extra Spaces"/>} />
   </Routes>
     </div>
-  </Router>
+  </HashRouter>
   
   </>
  );
